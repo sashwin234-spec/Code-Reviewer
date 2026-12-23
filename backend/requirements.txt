@@ -10,3 +10,5 @@ sqlalchemy
 PyJWT
 ruff
 bandit
+
+langchain-groq
