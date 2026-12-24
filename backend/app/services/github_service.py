@@ -156,7 +156,7 @@ async def post_pr_inline_review(
       - "line": int (line number on the RIGHT side of the diff)
       - "body": str (markdown explanation + optional ```suggestion block)
     """
-    url = f"[https://api.github.com/repos/](https://api.github.com/repos/){owner}/{repo}/pulls/{pr_number}/reviews"
+    url = f"https://api.github.com/repos/{owner}/{repo}/pulls/{pr_number}/reviews" 
     headers = {
         "Authorization": f"Bearer {github_token}",
         "Accept": "application/vnd.github+json",
