@@ -118,7 +118,7 @@ def review_repository(
         files = fetch_repo_files(
             repo_url=request.repo_url,
             max_files=request.max_files,
-            github_token=request.github_token,
+            github_token=os.getenv("GITHUB_TOKEN"),
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -172,7 +172,7 @@ def review_repository(
 
 def format_pr_comment(results: list[FileReviewResult]) -> str:
     """Format multi-file review reports into a clean GitHub PR Markdown comment."""
-    lines = ["## 🤖 Autonomous Code Review Report\n"]
+    lines = ["##  Autonomous Code Review Report\n"]
     for item in results:
         status = "✅ Approved" if item.report.approved else "⚠️ Changes Requested"
         lines.append(f"### `{item.file_path}` — {status}")
